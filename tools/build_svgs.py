@@ -1,14 +1,14 @@
 """
 Builds the SVG images for the GitHub profile README in the style of https://armin-rkb.github.io
 
-    python tools/build_svgs.py [path/to/armin.webp]
+    python tools/build_svgs.py
 
-Writes banner.svg, experience.svg, projects.svg, about.svg, skills.svg and contact.svg next to README.md.
+Writes banner.svg, projects.svg and skills.svg next to README.md.
 Fonts (Space Grotesk, JetBrains Mono, SIL Open Font License) are downloaded to tools/.cache once and
 embedded per image as a subset of only the letters that image uses, so the SVGs look the same everywhere.
 Needs: pip install fonttools brotli
 """
-import base64, io, math, os, random, sys, urllib.request
+import base64, io, math, os, random, urllib.request
 from xml.sax.saxutils import escape
 from fontTools.ttLib import TTFont
 from fontTools import subset
@@ -223,71 +223,6 @@ def banner():
     s.save("banner.svg")
 
 
-# --------------------------------------------------------------------------------------------- experience
-JOBS = [
-    ("NewCompliance", "Technical Application Specialist · 09/2025 – now",
-     "Configuring ACTiQ, a hospital platform that links systems via HL7 FHIR, and helping care teams by phone."),
-    ("Hulan", "Full Stack Developer · 02/2025 – 08/2025",
-     "Designed, led and built Paint Splatters for Pillo Play; gamified reading tasks for dyslexic kids in React."),
-    ("Paladin Studios", "Gameplay Programmer · 11/2022 – 04/2024",
-     "Cut the Rope 3 for Apple Arcade and Vision Pro, from prototype to post-release, and Wayward Shoals."),
-    ("Vertigo Studios Amsterdam", "VR Programmer · Internship · 2022",
-     "Sense of weight and a designer tool for enemy spawn points in Metro Awakening VR (Unreal Engine 5)."),
-    ("Cyborn", "VR Gameplay Programmer · Internship",
-     "Interactable props, VR puzzles, mechanics and a core level for Hubris."),
-    ("Azerion & GamePoint", "Game Developer · 2017 – 2018",
-     "HTML5 games and Flash ports, casino game prototypes in Unity and a Facebook Instant game."),
-    ("Breda University of Applied Sciences", "Creative Media and Game Technologies · 2018 – 2022",
-     "Team projects in Unity, Unreal and two custom C++ engines, all run with Scrum."),
-]
-
-
-def experience():
-    step, top = 94, 168
-    h = top + step * len(JOBS) + 6
-    s = SVG(1000, h, "Experience: " + "; ".join(f"{c}, {r}" for c, r, _ in JOBS))
-    card(s)
-    bigword(s, "EXPERIENCE", 300, 128, 150, TEXT, .07)
-    section_head(s, 58, "01 — Experience", "Where I’ve worked")
-    lx = 76
-    s.defs.append(lin_grad("tl", [(0, MINT), (.25, BLUE), (.5, PINK), (.75, AMBER), (1, LILAC)], 0, 0, top, top + step * (len(JOBS) - 1)))
-    s.raw(f'<line x1="{lx}" y1="{top}" x2="{lx}" y2="{top + step * (len(JOBS) - 1)}" stroke="url(#tl)" stroke-width="2"/>')
-    cols = [MINT, BLUE, PINK, AMBER, LILAC]
-    s.css.append(".lvl{animation:pop .6s cubic-bezier(.3,1.8,.5,1) forwards;transform-box:fill-box;transform-origin:center}"
-                 "@keyframes pop{from{transform:scale(.2);opacity:0}}"
-                 ".row{animation:slide .8s cubic-bezier(.2,.8,.2,1) forwards}@keyframes slide{from{transform:translateX(-24px);opacity:0}}"
-                 ".pulse{animation:pulse 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pulse{50%{opacity:.25;transform:scale(.7)}}")
-    for i, (co, role, desc) in enumerate(JOBS):
-        y = top + i * step
-        c = cols[i % len(cols)]
-        num = str(len(JOBS) - i)
-        delay = f"animation-delay:{.15 + i * .12:.2f}s"
-        s.use("jb", 600, num)
-        if i == 0:
-            s.raw(f'<g class="lvl" style="{delay}"><circle cx="{lx}" cy="{y}" r="22" fill="{MINT}" opacity=".18"/>'
-                  f'<circle cx="{lx}" cy="{y}" r="16" fill="{MINT}"/>'
-                  f'<text x="{lx}" y="{y + 4.5}" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="13" fill="{BG}">{num}</text></g>')
-        else:
-            s.raw(f'<g class="lvl" style="{delay}"><circle cx="{lx}" cy="{y}" r="16" fill="{BG}" stroke="{c}" stroke-width="2"/>'
-                  f'<text x="{lx}" y="{y + 4.5}" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="13" fill="{TEXT}">{num}</text></g>')
-        tx = lx + 42
-        s.raw(f'<g class="row" style="{delay}">')
-        s.text(tx, y + 7, co, "sg", 600, 22, TEXT)
-        if i == 0:
-            px = tx + text_width(co, "sg", 600, 22) + 14
-            label = "NOW PLAYING"
-            pw = text_width(label, "jb", 600, 11, 0.8) + 32
-            s.raw(f'<rect x="{px}" y="{y - 10}" width="{pw:.0f}" height="22" rx="11" fill="{MINT}"/>'
-                  f'<circle class="pulse" cx="{px + 12}" cy="{y + 1}" r="3.5" fill="{BG}"/>')
-            s.text(px + 21, y + 5, label, "jb", 600, 11, BG, spacing=.8)
-        s.text(tx, y + 32, role, "jb", 400, 13, MUTED)
-        if tx + text_width(desc, "sg", 400, 16) > 960:
-            print(f"  warning: '{co}' description runs off the card")
-        s.text(tx, y + 58, desc, "sg", 400, 16, SOFT)
-        s.raw("</g>")
-    s.save("experience.svg")
-
-
 # --------------------------------------------------------------------------------------------- projects header
 def projects_head():
     s = SVG(1000, 150, "Projects: things I’ve built")
@@ -300,76 +235,10 @@ def projects_head():
     s.css.append(".au{animation:au 9s ease-in-out infinite alternate}@keyframes au{to{transform:translate(60px,-14px)}}")
     s.raw('<g clip-path="url(#card)"><ellipse class="au" cx="760" cy="40" rx="320" ry="130" fill="url(#au1)"/>'
           '<ellipse class="au" style="animation-delay:-4s" cx="250" cy="150" rx="300" ry="110" fill="url(#au2)"/>'
-          f'<rect width="1000" height="150" fill="url(#dots)"/></g>')
+          '<rect width="1000" height="150" fill="url(#dots)"/></g>')
     bigword(s, "PROJECTS", 380, 126, 150, PINK, .12)
-    section_head(s, 58, "02 — Projects", "Things I’ve built")
+    section_head(s, 58, "// projects", "Things I’ve built")
     s.save("projects.svg")
-
-
-# --------------------------------------------------------------------------------------------- about
-STICKERS = [("Developer", PK, -8, 38, 92), ("Game designer", MT, 6, 226, 70), ("Photographer", YL, -4, 262, 182),
-            ("Makes clothes", AQ, 8, 18, 248), ("Music maker", BL, -6, 250, 318), ("AI builder", OR, 5, 28, 392), ("Gamer", GR, -3, 150, 440)]
-
-
-def about(photo_path):
-    W, H = 1000, 560
-    s = SVG(W, H, "About: Howdy! I’m Armin, a creative developer and a man of many colors")
-    card(s, PAPER)
-    # drifting colour blobs from the photo's palette
-    blobs = [(PK, 120, 60, 300), (MT, 900, 120, 330), (YL, 520, 330, 260), (AQ, 80, 520, 300), (OR, 930, 560, 260)]
-    for i, (c, x, y, r) in enumerate(blobs):
-        s.defs.append(f'<radialGradient id="b{i}"><stop offset="0" stop-color="{c}" stop-opacity=".7"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>')
-    s.css.append(".blob{animation:drift 14s ease-in-out infinite alternate}@keyframes drift{to{transform:translate(46px,-34px)}}")
-    s.raw('<g clip-path="url(#card)">' + "".join(
-        f'<circle class="blob" style="animation-delay:-{i * 3}s" cx="{x}" cy="{y}" r="{r}" fill="url(#b{i})"/>' for i, (c, x, y, r) in enumerate(blobs)) + "</g>")
-    # photo with stacked colour offsets
-    with open(photo_path, "rb") as fh:
-        img = base64.b64encode(fh.read()).decode()
-    px, py, pw, ph = 70, 60, 230, 288
-    stack = "".join(f'<rect x="{px + k * 9}" y="{py + k * 9}" width="{pw}" height="{ph}" rx="18" fill="{c}"/>' for k, c in reversed(list(enumerate([MT, PK, YL, BL], 1))))
-    s.defs.append(f'<clipPath id="ph"><rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="18"/></clipPath>')
-    s.raw(f'<g transform="rotate(-2 {px + pw / 2} {py + ph / 2})">{stack}'
-          f'<image clip-path="url(#ph)" x="{px}" y="{py}" width="{pw}" height="{ph}" preserveAspectRatio="xMidYMid slice" xlink:href="data:image/webp;base64,{img}"/>'
-          f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="18" fill="none" stroke="{INK}" stroke-width="3"/></g>')
-    # stickers bobbing around the photo
-    s.css.append(".st{animation:bob 5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}")
-    for i, (label, col, rot, x, y) in enumerate(STICKERS):
-        w = text_width(label, "sg", 700, 14) + 28
-        s.raw(f'<g class="st" style="animation-delay:-{i * .7:.1f}s"><g transform="rotate({rot} {x + w / 2} {y})">'
-              f'<rect x="{x}" y="{y - 13 + 4}" width="{w:.0f}" height="28" rx="14" fill="{INK}"/>'
-              f'<rect x="{x}" y="{y - 13}" width="{w:.0f}" height="28" rx="14" fill="{col}" stroke="{INK}" stroke-width="2"/>')
-        s.text(x + 14, y + 6, label, "sg", 700, 14, INK)
-        s.raw("</g></g>")
-    # "a man of many colors", every letter its own colour
-    tag_cols = ["#e0457b", "#1f9e62", "#e39b12", "#3b74c4", "#d4652a", "#8a5cd6", "#14a39a"]
-    x, k = 60, 0
-    s.use("sg", 700, "a man of many colors")
-    spans = []
-    for ch in "a man of many colors":
-        if ch != " ":
-            spans.append(f'<tspan fill="{tag_cols[k % len(tag_cols)]}">{ch}</tspan>')
-            k += 1
-        else:
-            spans.append(" ")
-    s.raw(f'<text x="64" y="{H - 62}" font-family="Space Grotesk" font-weight="700" font-size="30" letter-spacing="-.6">{"".join(spans)}</text>')
-    for i, c in enumerate([PK, MT, GR, CR, AQ, OR, YL, BL]):
-        s.raw(f'<circle cx="{78 + i * 32}" cy="{H - 30}" r="11" fill="{c}" stroke="#fff" stroke-width="3"/><circle cx="{78 + i * 32}" cy="{H - 30}" r="12.5" fill="none" stroke="{INK}" stroke-width="1.5"/>')
-    # text column
-    tx = 430
-    s.text(tx, 84, "03 — About", "jb", 400, 15, "#0d7f55")
-    s.text(tx, 134, "Howdy! I’m Armin.", "sg", 700, 44, INK, spacing=-1.4)
-    paras = [
-        "I’m a creative developer: I build games, VR and interactive play, and I like using whatever mix of code, design and tools fits the idea.",
-        "I’ve shipped work at Paladin Studios, Vertigo Studios and Cyborn, designed and led a game for people with disabilities at Hulan, and today I’m a Technical Application Specialist at NewCompliance.",
-        "A lot of my building happens with AI in the loop: Claude Code is my daily development partner, while I keep the design calls and the quality bar.",
-    ]
-    y = 186
-    for p in paras:
-        for line in wrap(p, "sg", 400, 17, 520):
-            s.text(tx, y, line, "sg", 400, 17, INK2)
-            y += 27
-        y += 14
-    s.save("about.svg")
 
 
 # --------------------------------------------------------------------------------------------- skills
@@ -455,61 +324,5 @@ def skills():
     s.save("skills.svg")
 
 
-# --------------------------------------------------------------------------------------------- contact
-def contact():
-    W, H = 1000, 400
-    s = SVG(W, H, "Let’s make something fun. Say hi in English or Dutch: armin.rkb@gmail.com")
-    card(s)
-    rnd = random.Random(3)
-    # the colour room's ledge with paint dripping off it
-    s.raw(f'<g clip-path="url(#card)"><rect x="0" y="0" width="{W}" height="26" fill="{PAPER}"/>')
-    drips = [(70, 14, 40), (130, 22, 74), (215, 12, 30), (300, 26, 62), (395, 14, 46), (600, 20, 58), (680, 12, 30), (745, 26, 76), (830, 14, 50), (915, 20, 66)]
-    cols = [PK, MT, GR, CR, AQ, OR, YL, BL]
-    s.css.append(".drip{animation:drip 1.8s cubic-bezier(.3,.9,.3,1) forwards;transform-box:fill-box;transform-origin:top}@keyframes drip{from{transform:scaleY(0)}}")
-    s.defs.append(lin_grad("ledge", [(0, PAPER), (1, PAPER)], 0, 0, 0, 1, "objectBoundingBox"))
-    for i, (x, w, h) in enumerate(drips):
-        c = cols[(i * 3) % len(cols)]
-        gid = f"dg{i}"
-        s.defs.append(lin_grad(gid, [(0, PAPER), (.12, PAPER), (min(.9, (30 + h * .15) / (h + 26)), c), (1, c)], 0, 0, 0, 1, "objectBoundingBox"))
-        s.raw(f'<g class="drip" style="animation-delay:{(i % 5) * .12:.2f}s"><rect x="{x}" y="24" width="{w}" height="{h}" rx="{w / 2}" fill="url(#{gid})"/>'
-              f'<circle cx="{x + w / 2}" cy="{24 + h + 9}" r="{w * .36:.1f}" fill="{c}"/></g>')
-    s.raw("</g>")
-    bigword(s, "CONTACT", 220, 320, 170, AMBER, .1)
-    # paint splats that pop in at the edges
-    def blob(cx, cy, r, c, delay):
-        pts, n = [], 22
-        for k in range(n):
-            a = k / n * 2 * math.pi + rnd.uniform(-.1, .1)
-            rr = r * (0.72 + rnd.uniform(0, .16) if k % 2 else 1 + rnd.uniform(0, .45 if rnd.random() < .25 else .18))
-            pts.append((cx + math.cos(a) * rr, cy + math.sin(a) * rr))
-        mid = lambda p, q: ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
-        d = "M%.1f,%.1f" % mid(pts[-1], pts[0])
-        for k, p in enumerate(pts):
-            m = mid(p, pts[(k + 1) % n])
-            d += " Q%.1f,%.1f %.1f,%.1f" % (p[0], p[1], m[0], m[1])
-        drops = "".join(f'<circle cx="{cx + math.cos(a) * r * rnd.uniform(1.6, 2.1):.1f}" cy="{cy + math.sin(a) * r * rnd.uniform(1.6, 2.1):.1f}" r="{rnd.uniform(2, 6):.1f}" fill="{c}"/>'
-                        for a in [rnd.uniform(0, 6.28) for _ in range(6)])
-        return f'<g class="splat" style="animation-delay:{delay}s"><path d="{d}Z" fill="{c}"/>{drops}</g>'
-    s.css.append(".splat{animation:splat .5s cubic-bezier(.2,1.6,.4,1) forwards;transform-box:fill-box;transform-origin:center}@keyframes splat{from{transform:scale(0)}}")
-    s.raw('<g clip-path="url(#card)">' + blob(95, 220, 46, YL, 1.2) + blob(915, 190, 40, PINK, 1.45) + blob(150, 345, 32, MT, 1.7) + blob(860, 335, 52, BL, 1.95) + "</g>")
-    # text
-    s.text(W / 2, 150, "04 — Contact", "jb", 400, 15, MUTED, anchor="middle")
-    s.text(W / 2, 216, "Let’s make", "sg", 700, 64, TEXT, anchor="middle", spacing=-2.4)
-    w2 = text_width("something fun.", "sg", 700, 64, -2.4)
-    s.defs.append(lin_grad("fun", [(0, BLUE), (.45, LILAC), (.7, PINK), (1, AMBER)], W / 2 - w2 / 2, W / 2 + w2 / 2))
-    s.use("sg", 700, "something fun.")
-    s.raw(f'<text x="{W / 2}" y="282" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="64" letter-spacing="-2.4" fill="url(#fun)">something fun.</text>')
-    s.text(W / 2, 318, "Say hi in English or Dutch.", "sg", 400, 17, MUTED, anchor="middle")
-    mail = "armin.rkb@gmail.com"
-    mw = text_width(mail, "sg", 600, 18) + 48
-    s.raw(f'<rect x="{W / 2 - mw / 2:.1f}" y="336" width="{mw:.0f}" height="44" rx="22" fill="{TEXT}"/>')
-    s.text(W / 2, 364, mail, "sg", 600, 18, BG, anchor="middle")
-    s.save("contact.svg")
-
-
 if __name__ == "__main__":
-    photo = sys.argv[1] if len(sys.argv) > 1 else os.path.join(CACHE, "armin.webp")
-    if not os.path.exists(photo):
-        os.makedirs(CACHE, exist_ok=True)
-        urllib.request.urlretrieve("https://armin-rkb.github.io/assets/armin.webp", photo)
-    banner(); experience(); projects_head(); about(photo); skills(); contact()
+    banner(); projects_head(); skills()

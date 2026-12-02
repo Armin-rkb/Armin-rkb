@@ -6,16 +6,11 @@
 
 <p align="center">
   <a href="https://armin-rkb.github.io/"><img src="https://img.shields.io/badge/Portfolio-armin--rkb.github.io-7ef2c4?style=for-the-badge&labelColor=07060d" alt="Portfolio"></a>
-  <a href="https://armin-rkb.github.io/assets/resume-en.pdf"><img src="https://img.shields.io/badge/Resume-PDF-ffb35c?style=for-the-badge&labelColor=07060d" alt="Resume"></a>
   <a href="https://www.linkedin.com/in/armin-rkb/"><img src="https://img.shields.io/badge/LinkedIn-armin--rkb-6fa8ff?style=for-the-badge&labelColor=07060d" alt="LinkedIn"></a>
   <a href="https://armini.itch.io/"><img src="https://img.shields.io/badge/itch.io-armini-ff8fc8?style=for-the-badge&labelColor=07060d" alt="itch.io"></a>
 </p>
 
 <br>
-
-<img width="100%" src="./experience.svg" alt="Experience. 7: NewCompliance, Technical Application Specialist, 09/2025 to now. 6: Hulan, Full Stack Developer, 02/2025 to 08/2025. 5: Paladin Studios, Gameplay Programmer, 11/2022 to 04/2024. 4: Vertigo Studios Amsterdam, VR Programmer internship. 3: Cyborn, VR Gameplay Programmer internship. 2: Azerion and GamePoint, Game Developer. 1: Breda University of Applied Sciences, Creative Media and Game Technologies." />
-
-<br><br>
 
 <img width="100%" src="./projects.svg" alt="Projects: things I've built" />
 
@@ -76,8 +71,6 @@ All of them, with videos, on [armin-rkb.github.io](https://armin-rkb.github.io/#
 
 <br>
 
-<img width="100%" src="./about.svg" alt="About: Howdy! I'm Armin. I'm a creative developer: I build games, VR and interactive play, and I like using whatever mix of code, design and tools fits the idea. Developer, game designer, photographer, makes clothes, music maker, AI builder, gamer: a man of many colors." />
-
 <img width="100%" src="./skills.svg" alt="Skills. Languages: C++, C#, TypeScript, JavaScript. Engines and frameworks: Unity, Unreal Engine, React, Phaser, SFML. Design: game design, level design, quest and narrative design, UX/UI, accessible and inclusive design, serious games, alternative controllers, game feel, playtesting, prototyping, wireframing, storyboarding, gamification. AI-assisted development: Claude Code, multi-agent workflows, prompt and context engineering, AI-assisted testing and code review, build and release automation. Creative: photography, video editing, clothing design, music, drawing. Source control: Git, Perforce, Fork, Sourcetree, TortoiseSVN." />
 
 <br><br>
@@ -87,9 +80,3 @@ All of them, with videos, on [armin-rkb.github.io](https://armin-rkb.github.io/#
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Armin-rkb/armin-rkb/output/github-snake.svg" />
   <img width="100%" alt="A snake in the portfolio's colours eating my contribution graph" src="https://raw.githubusercontent.com/Armin-rkb/armin-rkb/output/github-snake.svg" />
 </picture>
-
-<br><br>
-
-<a href="mailto:armin.rkb@gmail.com">
-  <img width="100%" src="./contact.svg" alt="Let's make something fun. Say hi in English or Dutch: armin.rkb@gmail.com" />
-</a>

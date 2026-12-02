@@ -1,146 +1,95 @@
-<!-- ===================== HEADER ===================== -->
-<p align="center">
-  <img width="100%" src="./banner.svg" alt="Armin Karimi Birgani – Game Developer"/>
-</p>
+<!-- The images in this README are built by tools/build_svgs.py, in the style of https://armin-rkb.github.io -->
+
+<a href="https://armin-rkb.github.io/">
+  <img width="100%" src="./banner.svg" alt="Armin Karimi Birgani: creative developer building games, VR, playful things for kids and tools with AI in the loop. 14 projects on show, 7 companies worked at, 2 engines plus custom C++." />
+</a>
 
 <p align="center">
-  <a href="https://armin-rkb.webflow.io/">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=A78BFA&center=true&vCenter=true&width=600&lines=%3E+Hi%2C+I'm+Armin+%F0%9F%91%BE;%3E+Gameplay+Programmer+%F0%9F%8E%AE;%3E+Technical+Application+Specialist+%F0%9F%94%A7;%3E+Unity+%7C+Unreal+%7C+C%23+%7C+C%2B%2B;%3E+Shipped+Cut+the+Rope+3+%26+Metro+Awakening+VR" alt="Typing SVG" />
-  </a>
+  <a href="https://armin-rkb.github.io/"><img src="https://img.shields.io/badge/Portfolio-armin--rkb.github.io-7ef2c4?style=for-the-badge&labelColor=07060d" alt="Portfolio"></a>
+  <a href="https://armin-rkb.github.io/assets/resume-en.pdf"><img src="https://img.shields.io/badge/Resume-PDF-ffb35c?style=for-the-badge&labelColor=07060d" alt="Resume"></a>
+  <a href="https://www.linkedin.com/in/armin-rkb/"><img src="https://img.shields.io/badge/LinkedIn-armin--rkb-6fa8ff?style=for-the-badge&labelColor=07060d" alt="LinkedIn"></a>
+  <a href="https://armini.itch.io/"><img src="https://img.shields.io/badge/itch.io-armini-ff8fc8?style=for-the-badge&labelColor=07060d" alt="itch.io"></a>
 </p>
 
-<p align="center">
-  <a href="https://armin-rkb.webflow.io/"><img src="https://img.shields.io/badge/Portfolio-armin--rkb-8A2BE2?style=for-the-badge&logo=webflow&logoColor=white" alt="Portfolio"></a>
-  <a href="https://linkedin.com/in/armin-rkb"><img src="https://img.shields.io/badge/LinkedIn-armin--rkb-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-  <a href="mailto:armin.rkb@gmail.com"><img src="https://img.shields.io/badge/Email-Say_hi-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
-  <a href="https://armini.itch.io/"><img src="https://img.shields.io/badge/itch.io-armini-FA5C5C?style=for-the-badge&logo=itchdotio&logoColor=white" alt="itch.io"></a>
-</p>
-
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=Armin-rkb&label=Profile%20views&color=a78bfa&style=flat-square" alt="Profile views"/>
-</p>
-
----
-
-### 🧑‍💻 `whoami`
-
-```csharp
-using UnityEngine;
-
-public class Armin : MonoBehaviour, IGameDeveloper
-{
-    [Header("Current Quest")]
-    public string role    = "Technical Application Specialist";
-    public string company = "NewCompliance";
-
-    [Header("Unlocked Achievements")]
-    public string[] pastLevels =
-    {
-        "Full Stack Developer      @ Hulan",
-        "Gameplay Programmer       @ Paladin Studios",
-        "Intern VR Programmer      @ Vertigo Studios",
-        "Intern VR Gameplay Prog.  @ Cyborn",
-    };
-
-    [Header("Skill Tree")]
-    public string[] languages = { "C#", "C++", "TypeScript", "JavaScript" };
-    public string[] engines   = { "Unity", "Unreal Engine", "React", "Phaser", "SFML" };
-
-    [Header("Side Quests")]
-    public string[] hobbies = { "📸 Photography", "🎵 Music", "✏️ Drawing", "🧵 Making clothes" };
-
-    [SerializeField] private string education = "Game Development @ Breda University of Applied Sciences";
-    [SerializeField] private string[] spokenLanguages = { "English", "Dutch" };
-
-    void Start()
-    {
-        Debug.Log("Started out modding games and building custom maps... never stopped. 👾");
-    }
-}
-```
-
----
-
-### 🛠️ Tech stack
-
-<p align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=cs,cpp,ts,js,unity,unreal,react,git,github,vscode,visualstudio&perline=11" alt="Tech stack"/>
-  </a>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Phaser-8C1C9C?style=flat-square" alt="Phaser">
-  <img src="https://img.shields.io/badge/SFML-8CC445?style=flat-square&logo=sfml&logoColor=white" alt="SFML">
-  <img src="https://img.shields.io/badge/Perforce-404040?style=flat-square&logo=perforce&logoColor=white" alt="Perforce">
-  <img src="https://img.shields.io/badge/SourceTree-0052CC?style=flat-square&logo=sourcetree&logoColor=white" alt="SourceTree">
-  <img src="https://img.shields.io/badge/TortoiseSVN-809CC9?style=flat-square&logo=subversion&logoColor=white" alt="TortoiseSVN">
-  <img src="https://img.shields.io/badge/Unity_DOTS-000000?style=flat-square&logo=unity&logoColor=white" alt="Unity DOTS">
-</p>
-
----
-
-### 🚀 Games I've shipped & worked on
-
-| Game | Studio | Engine | What I built |
-|---|---|---|---|
-| [**Cut the Rope 3**](https://apps.apple.com/us/app/cut-the-rope-3/id997332884) | Paladin Studios | Unity · C# | Gameplay mechanics, feature prototyping, bug fixing |
-| **Wayward Shoals** | Paladin Studios | Unity · C# | Race challenges, extending and refactoring mechanics |
-| [**Metro Awakening VR**](https://store.steampowered.com/app/2669410/Metro_Awakening/) | Vertigo Studios | Unreal 5 · C++ / BP | Sense of weight, spawning system |
-| [**Hubris VR**](https://store.steampowered.com/app/1265800/Hubris/) | Cyborn | Unreal 4 · C++ / BP | Interactable props, VR puzzles and mechanics |
-| [**Vedelem: The Golden Horde**](https://store.steampowered.com/app/1517150/Vedelem_The_Golden_Horde/) | BUas | Unity · C# (DOTS) | Camera, onboarding, unit selection, grid building placement |
-
-<details>
-<summary><b>🧪 Student & personal projects (click to expand)</b></summary>
 <br>
 
-| Project | Engine | Highlights |
-|---|---|---|
-| 🔫 **Helios Engine** | Custom C++ | All gameplay: player controller, enemies, power-ups |
-| 🕵️ **Crime Engine** | Custom C++ | AI patrols, field-of-view detection, behaviour tree |
-| 🔮 [**MarbleGround Construct**](https://buas.itch.io/marbleground-construct) | Unreal 4 | Marble physics, inventory, item builder tool |
-| 👁️ [**Streamlined Mastermind**](https://igad.itch.io/streamlinedmastermind) | Unreal 4 | AI guards, field-of-view detection, UI |
-| 📼 **TAPESBOUND** *(WIP)* | Unity | Dialogue system, NPC state machines, quests |
-| 🛸 **SPACE DOTS** *(WIP)* | Unity DOTS | Multithreaded jobs, spaceship battle sim |
-| 🌀 [**Halluscape**](https://armini.itch.io/halluscape) | Unity | 24h game jam: hallucinating enemies, line of sight |
+<img width="100%" src="./experience.svg" alt="Experience. 7: NewCompliance, Technical Application Specialist, 09/2025 to now. 6: Hulan, Full Stack Developer, 02/2025 to 08/2025. 5: Paladin Studios, Gameplay Programmer, 11/2022 to 04/2024. 4: Vertigo Studios Amsterdam, VR Programmer internship. 3: Cyborn, VR Gameplay Programmer internship. 2: Azerion and GamePoint, Game Developer. 1: Breda University of Applied Sciences, Creative Media and Game Technologies." />
+
+<br><br>
+
+<img width="100%" src="./projects.svg" alt="Projects: things I've built" />
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://pillo.nl/de-games/"><img width="100%" src="https://armin-rkb.github.io/assets/thumbs/paint-splatters.webp" alt="Paint Splatters"></a>
+      <br><b>Paint Splatters</b>
+      <br><sub>Hulan · Pillo Play · sensory painting game for players with disabilities</sub>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://armin-rkb.github.io/#projects"><img width="100%" src="https://armin-rkb.github.io/assets/thumbs/redodungeon-forest.webp" alt="RedoDungeon"></a>
+      <br><b>RedoDungeon</b>
+      <br><sub>Solo · Unity 6 · 8-player Souls-like, online and split-screen, built with Claude Code</sub>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://apps.apple.com/us/app/cut-the-rope-3/id997332884"><img width="100%" src="https://img.youtube.com/vi/1ZzoWFQ_g9k/mqdefault.jpg" alt="Cut the Rope 3"></a>
+      <br><b>Cut the Rope 3</b>
+      <br><sub>Paladin Studios · Unity · Apple Arcade, iOS, tvOS and visionOS</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://store.steampowered.com/app/2669410/Metro_Awakening/"><img width="100%" src="https://img.youtube.com/vi/R3-77MKew0s/mqdefault.jpg" alt="Metro Awakening VR"></a>
+      <br><b>Metro Awakening VR</b>
+      <br><sub>Vertigo Studios · Unreal Engine 5 · sense of weight, spawning system</sub>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://store.steampowered.com/app/1265800/Hubris/"><img width="100%" src="https://img.youtube.com/vi/s_7tg7YhfOI/mqdefault.jpg" alt="Hubris VR"></a>
+      <br><b>Hubris VR</b>
+      <br><sub>Cyborn · Unreal Engine 4 · interactable props, VR puzzles, a core level</sub>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://store.steampowered.com/app/1517150/Vedelem_The_Golden_Horde/"><img width="100%" src="https://img.youtube.com/vi/41-mVe8prp8/mqdefault.jpg" alt="Vedelem: The Golden Horde"></a>
+      <br><b>Vedelem: The Golden Horde</b>
+      <br><sub>BUas · Unity DOTS · camera, onboarding, unit selection, building placement</sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><b>More university and personal projects</b></summary>
+<br>
+
+| Project | Engine | What I built |
+| --- | --- | --- |
+| [**MarbleGround Construct**](https://buas.itch.io/marbleground-construct) | Unreal Engine 4 | Marble physics, inventory, item builder and creation tool |
+| [**Streamlined Mastermind**](https://igad.itch.io/streamlinedmastermind) | Unreal Engine 4 | AI guards, field-of-view detection, win and lose conditions |
+| **Helios Engine** | Custom C++ engine | All gameplay: player controller, enemies, pick-ups and power-ups |
+| **Crime Engine** | Custom C++ engine | AI patrols, field-of-view detection, behaviour tree |
+| [**TAPESBOUND**](https://github.com/Armin-rkb/TAPESBOUND) *(in progress)* | Unity | Dialogue system, NPC state machine, quests |
+| [**Space DOTS**](https://github.com/Armin-rkb/Space-DOTS) *(in progress)* | Unity DOTS | Multithreaded jobs and the Burst compiler, built to learn DOTS |
+| [**Halluscape**](https://armini.itch.io/halluscape) | Unity | 24-hour game jam: hallucinating enemies, line of sight |
+
+All of them, with videos, on [armin-rkb.github.io](https://armin-rkb.github.io/#projects).
 
 </details>
 
----
+<br>
 
-### 📊 Stats
+<img width="100%" src="./about.svg" alt="About: Howdy! I'm Armin. I'm a creative developer: I build games, VR and interactive play, and I like using whatever mix of code, design and tools fits the idea. Developer, game designer, photographer, makes clothes, music maker, AI builder, gamer: a man of many colors." />
 
-<p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=Armin-rkb&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true" alt="GitHub stats"/>
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Armin-rkb&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" alt="Top languages"/>
-</p>
+<img width="100%" src="./skills.svg" alt="Skills. Languages: C++, C#, TypeScript, JavaScript. Engines and frameworks: Unity, Unreal Engine, React, Phaser, SFML. Design: game design, level design, quest and narrative design, UX/UI, accessible and inclusive design, serious games, alternative controllers, game feel, playtesting, prototyping, wireframing, storyboarding, gamification. AI-assisted development: Claude Code, multi-agent workflows, prompt and context engineering, AI-assisted testing and code review, build and release automation. Creative: photography, video editing, clothing design, music, drawing. Source control: Git, Perforce, Fork, Sourcetree, TortoiseSVN." />
 
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=Armin-rkb&theme=tokyonight&hide_border=true" alt="GitHub streak"/>
-</p>
+<br><br>
 
-<p align="center">
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=Armin-rkb&theme=tokyo-night&hide_border=true&area=true" alt="Contribution graph"/>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Armin-rkb/armin-rkb/output/github-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Armin-rkb/armin-rkb/output/github-snake.svg" />
+  <img width="100%" alt="A snake in the portfolio's colours eating my contribution graph" src="https://raw.githubusercontent.com/Armin-rkb/armin-rkb/output/github-snake.svg" />
+</picture>
 
----
+<br><br>
 
-### 🐍 Watch my contributions get eaten
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Armin-rkb/armin-rkb/output/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Armin-rkb/armin-rkb/output/github-snake.svg" />
-    <img alt="Snake eating contributions" src="https://raw.githubusercontent.com/Armin-rkb/armin-rkb/output/github-snake.svg" />
-  </picture>
-</p>
-
----
-
-```text
-> Loading next level...
-[████████████████████░░░░] 83%
-> Tip: check out my portfolio for videos and more → armin-rkb.webflow.io
-```
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:24243e,50:302b63,100:0f0c29&height=120&section=footer" alt="footer"/>
+<a href="mailto:armin.rkb@gmail.com">
+  <img width="100%" src="./contact.svg" alt="Let's make something fun. Say hi in English or Dutch: armin.rkb@gmail.com" />
+</a>
